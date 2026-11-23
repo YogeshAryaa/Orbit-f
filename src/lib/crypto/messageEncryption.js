@@ -20,3 +20,38 @@ export async function createOneTimePreKeys(count=30){
   }
   return {oneTimePreKeys,privateOneTimePreKeys};
 }
+
+
+export async function extractContentKey(payload, deviceId, privateJwks) {
+  if (payload?.version !== 1 || payload?.algorithm !== 'ECDH-P256-HKDF-SHA256-AES256GCM') {
+    throw new Error('Unsupported encrypted message format');
+  }
+  const env = payload.recipientEnvelopes?.find((e) => e.recipientDeviceId === deviceId);
+  if (!env) throw new Error('This message was not encrypted for this device');
+  const one = env.oneTimePreKeyId && privateJwks.oneTimePreKeys?.[env.oneTimePreKeyId];
+  const jwk = one ? privateJwks.oneTimePreKeys[env.oneTimePreKeyId] : privateJwks.signedPreKeyPrivateKey;
+  if (!jwk) throw new Error('Required private key is unavailable');
+  const priv = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+  const ep = await importEcdhPublic(env.ephemeralPublicKey);
+  const wrap = await deriveWrappingKey(priv, ep, fromB64(env.salt));
+  const raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(env.keyNonce) }, wrap, fromB64(env.encryptedKey));
+  return new Uint8Array(raw);
+}
+
+export async function createEnvelopeForDevice(rawContentKey, bundle) {
+  const recipientPublic = await importEcdhPublic(bundle.oneTimePreKey?.publicKey || bundle.signedPreKeyPublic);
+  const ephemeral = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const wrap = await deriveWrappingKey(ephemeral.privateKey, recipientPublic, salt);
+  const keyNonce = crypto.getRandomValues(new Uint8Array(12));
+  const rawBytes = rawContentKey instanceof Uint8Array ? rawContentKey : new Uint8Array(rawContentKey);
+  const encryptedKey = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: keyNonce }, wrap, rawBytes);
+  return {
+    recipientDeviceId: bundle.deviceId,
+    oneTimePreKeyId: bundle.oneTimePreKey?.keyId || null,
+    ephemeralPublicKey: await exportPublic(ephemeral.publicKey),
+    salt: toB64(salt),
+    keyNonce: toB64(keyNonce),
+    encryptedKey: toB64(encryptedKey)
+  };
+}
