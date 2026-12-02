@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Radio, ShieldCheck, Eye, EyeOff, ArrowRight, KeyRound, Sparkles, AtSign, Lock, ArrowLeft } from 'lucide-react';
+import { Radio, ShieldCheck, Eye, EyeOff, ArrowRight, KeyRound, AtSign, Lock } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
@@ -9,8 +9,8 @@ import { errorMessage } from '../api/client.js';
 import OrbitControls from '../components/OrbitControls.jsx';
 
 const CHAT_SNIPPETS = [
-  { sender: 'Elena • Design Orbit', msg: '"Synced the spatial audio rooms for launch 🚀"' },
   { sender: 'Marcus • Core Eng', msg: '"WebSocket latency dropped to 11ms globally!"' },
+  { sender: 'Elena • Design Orbit', msg: '"Synced the spatial audio rooms for launch 🚀"' },
   { sender: 'Sora • Product', msg: '"New orbital thread reactions look super clean ✨"' },
   { sender: 'Aiko • Launch Pod', msg: '"Zero packet drop across 12 mesh clusters."' }
 ];
@@ -53,7 +53,7 @@ function OrbitalStage() {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ perspective: '900px' }}
-      className="relative w-full max-w-[440px] aspect-square flex items-center justify-center mx-auto lg:mx-0 select-none"
+      className="relative w-full max-w-[440px] aspect-square flex items-center justify-center mx-auto select-none"
     >
       <div
         className="relative w-full h-full flex items-center justify-center transition-transform duration-200 ease-out"
@@ -155,12 +155,17 @@ function OrbitalStage() {
           </button>
         </div>
 
-        {/* Floating Live Chat Card 1 (Levitating Spring) */}
-        <div className="absolute top-6 left-0 sm:left-2 max-w-[210px] p-3.5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/10 shadow-xl animate-levitate-spring text-left">
-          <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-mono text-[10px] font-medium text-slate-300 truncate">
-              {curr.sender}
+        {/* Floating Live Chat Card 1 (Levitating Spring) - Neatly pinned to top-left */}
+        <div className="absolute top-2 -left-3 sm:-left-6 max-w-[215px] p-3.5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-white/10 shadow-xl animate-levitate-spring text-left z-20 pointer-events-none sm:pointer-events-auto">
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <div className="flex items-center gap-1.5 truncate">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
+              <span className="font-mono text-[10px] font-medium text-slate-300 truncate">
+                {curr.sender}
+              </span>
+            </div>
+            <span className="font-mono text-[9px] uppercase tracking-wider text-slate-500 flex-shrink-0">
+              NOW
             </span>
           </div>
           <p className={`text-[12px] sm:text-[13px] text-slate-200 leading-snug transition-opacity duration-300 ${snippetFade ? 'opacity-0' : 'opacity-100'}`}>
@@ -168,13 +173,13 @@ function OrbitalStage() {
           </p>
         </div>
 
-        {/* Floating Live Chat Card 2 (Levitating Counter) */}
-        <div className="absolute bottom-6 right-0 sm:right-2 max-w-[215px] p-3.5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-indigo-500/25 shadow-xl animate-levitate-counter text-left">
+        {/* Floating Live Chat Card 2 (Levitating Counter) - Neatly pinned to bottom-left */}
+        <div className="absolute bottom-3 left-1 sm:left-3 max-w-[225px] p-3.5 rounded-2xl bg-slate-900/85 backdrop-blur-md border border-indigo-500/25 shadow-xl animate-levitate-counter text-left z-20 pointer-events-none sm:pointer-events-auto">
           <div className="flex items-center justify-between gap-2 mb-1">
             <span className="font-mono text-[10px] font-medium text-cyan-300">
               ENCRYPTED WAVE
             </span>
-            <span className="font-mono text-[10px] text-slate-500">0.4ms</span>
+            <span className="font-mono text-[10px] text-slate-400">0.4ms</span>
           </div>
           <p className="text-[12px] sm:text-[13px] text-slate-200 leading-snug">
             Zero-latency mesh active across 12 clusters.
@@ -189,37 +194,32 @@ function AuthShell({ title, subtitle, mode = 'login', children }) {
   const { activeTheme } = useTheme();
 
   return (
-    <div className="min-h-screen flex flex-col justify-between p-4 sm:p-6 lg:p-10 max-w-7xl mx-auto">
-      {/* Top Navigation Header */}
-      <header className="flex flex-wrap items-center justify-between gap-3 w-full mb-6">
-        <Link to="/" className="flex items-center gap-3 group focus:outline-none">
-          <div className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600/20 to-cyan-400/20 border border-white/10 shadow-lg shadow-indigo-500/10 group-hover:border-indigo-400/50 transition-all duration-300">
+    <div className="min-h-screen flex flex-col justify-between p-4 sm:p-6 lg:px-12 lg:py-8 max-w-7xl mx-auto">
+      {/* 1. Top Navigation Bar */}
+      <header className="flex flex-wrap items-center justify-between gap-4 w-full">
+        {/* Classy Brand Logo Upgrade */}
+        <Link to="/" className="flex items-center gap-3.5 group focus:outline-none">
+          <div className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-tr from-amber-500/15 via-slate-900/90 to-orange-500/15 border border-amber-400/25 shadow-lg shadow-amber-500/10 group-hover:border-amber-400/50 transition-all duration-300">
             <svg
-              className="w-6 h-6 text-indigo-400 group-hover:rotate-180 transition-transform duration-700 ease-out"
+              className="w-6 h-6 text-amber-300/90 group-hover:rotate-180 transition-transform duration-700 ease-out"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.6"
             >
-              <circle cx="12" cy="12" r="3" className="fill-current stroke-none" />
-              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)" />
-              <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)" className="opacity-70" />
+              <circle cx="12" cy="12" r="2.2" className="fill-amber-300 stroke-none" />
+              <circle cx="12" cy="12" r="8.5" strokeDasharray="1.5 2.5" className="opacity-40" />
+              <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-35 12 12)" />
+              <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(35 12 12)" className="opacity-75" />
             </svg>
           </div>
-          <div className="flex items-baseline gap-2.5">
-            <span className="font-display font-extrabold text-2xl tracking-[-0.04em] bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
-              orbit
+          <div className="flex items-center gap-2.5">
+            <span className="font-serif italic font-medium text-[27px] tracking-tight text-white leading-none">
+              Orbit
             </span>
-            <span
-              className="hidden sm:inline-block font-mono text-[11px] tracking-tight px-2 py-0.5 rounded-md transition-colors duration-500"
-              style={{
-                backgroundColor: activeTheme.badgeBg,
-                borderColor: activeTheme.badgeBorder,
-                color: activeTheme.badgeText,
-                borderWidth: '1px'
-              }}
-            >
-              2.4 // LIVE
+            <span className="font-mono text-[10px] tracking-[0.14em] uppercase px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 font-medium flex items-center gap-1.5 shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+              V2.4 LIVE
             </span>
           </div>
         </Link>
@@ -228,48 +228,53 @@ function AuthShell({ title, subtitle, mode = 'login', children }) {
         <OrbitControls />
       </header>
 
-      {/* Main Grid: Left 3D Stage / Right Glassmorphic Form Card */}
-      <main className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto py-4">
-        {/* Left Column: Graphic Motion & Editorial Scale */}
-        <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
-          <OrbitalStage />
-
-          <div className="space-y-3.5 max-w-xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
-              Spatial Messaging Protocol
-            </p>
-            <h1 className="font-display text-[2.25rem] sm:text-[3rem] lg:text-[3.35rem] font-extrabold tracking-[-0.035em] leading-[1.05] text-white">
-              Conversations in <br className="hidden sm:inline" />
-              <span
-                className={`bg-gradient-to-r ${activeTheme.heroGradient} bg-clip-text text-transparent transition-all duration-500`}
-              >
-                Perpetual Motion.
-              </span>
-            </h1>
-            <p className="text-[14px] sm:text-[16px] text-slate-400 leading-[1.65] font-normal">
-              Step into your workspace constellation. Real-time channels, spatial voice rooms, and end-to-end encrypted threads orbiting around your team.
-            </p>
-          </div>
+      {/* 2. Centered Hero Heading Placement */}
+      <section className="w-full max-w-4xl mx-auto text-center space-y-3.5 my-6 sm:my-8 lg:my-10 px-4">
+        {/* Eyebrow Protocol Pill */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/10 text-slate-300 font-mono text-[10px] sm:text-[11px] tracking-[0.2em] uppercase shadow-sm">
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+          <span>SPATIAL MESSAGING PROTOCOL</span>
         </div>
 
-        {/* Right Column: Glassmorphic Auth Card */}
-        <div className="lg:col-span-5 w-full max-w-md mx-auto">
+        {/* Centered Headline with Editorial Italic Serif */}
+        <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-sans font-bold tracking-tight text-white leading-[1.08]">
+          Conversations in{' '}
+          <span className="font-serif italic font-normal bg-gradient-to-r from-amber-200 via-orange-300 to-rose-400 bg-clip-text text-transparent">
+            Perpetual Motion.
+          </span>
+        </h1>
+
+        {/* Subtitle */}
+        <p className="text-[13px] sm:text-[15px] text-slate-400 max-w-2xl mx-auto leading-relaxed font-sans font-normal">
+          Step into your workspace constellation. Real-time channels, spatial voice rooms, and end-to-end encrypted threads orbiting seamlessly around your team.
+        </p>
+      </section>
+
+      {/* 3. Side-by-Side Stage Layout */}
+      <main className="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center justify-items-center mb-6">
+        {/* Left Column: Orbital Animation Stage (strict preservation of motion & cards) */}
+        <div className="w-full flex items-center justify-center">
+          <OrbitalStage />
+        </div>
+
+        {/* Right Column: Glassmorphic Authentication Card */}
+        <div className="w-full max-w-md">
           <div className="relative rounded-3xl bg-slate-900/60 backdrop-blur-2xl border border-white/10 p-6 sm:p-8 shadow-[0_20px_70px_rgba(0,0,0,0.65)] overflow-hidden">
             {/* Top Gradient Highlight Line */}
-            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-400/60 to-transparent" />
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" />
 
             {/* Header / Mode Switcher */}
             <div className="flex items-start justify-between gap-3 mb-6">
               <div>
-                <h2 className="font-display text-[1.65rem] font-bold tracking-[-0.02em] text-white leading-tight">
+                <h2 className="font-sans font-bold text-2xl text-white tracking-tight">
                   {title}
                 </h2>
                 <p className="text-[13px] text-slate-400 mt-1">{subtitle}</p>
               </div>
-              <div className="flex shrink-0 p-1 rounded-xl bg-slate-950/70 border border-white/5 font-display text-[12px]">
+              <div className="flex shrink-0 p-1 rounded-xl bg-slate-950/70 border border-white/5 font-sans text-[12px]">
                 <Link
                   to="/login"
-                  className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
+                  className={`px-3.5 py-1.5 rounded-lg font-semibold transition-all ${
                     mode === 'login'
                       ? 'bg-indigo-600 text-white shadow-sm'
                       : 'text-slate-400 hover:text-white'
@@ -279,7 +284,7 @@ function AuthShell({ title, subtitle, mode = 'login', children }) {
                 </Link>
                 <Link
                   to="/register"
-                  className={`px-3 py-1.5 rounded-lg font-semibold transition-all ${
+                  className={`px-3.5 py-1.5 rounded-lg font-semibold transition-all ${
                     mode === 'register'
                       ? 'bg-indigo-600 text-white shadow-sm'
                       : 'text-slate-400 hover:text-white'
@@ -296,9 +301,9 @@ function AuthShell({ title, subtitle, mode = 'login', children }) {
       </main>
 
       {/* Minimal Footer */}
-      <footer className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 pt-6 border-t border-white/5 mt-8">
+      <footer className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 pt-6 border-t border-white/5 mt-auto">
         <p>© 2026 Orbit Spatial Communications Inc.</p>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-5 font-mono text-[11px]">
           <a href="#" className="hover:text-slate-300 transition-colors">Privacy</a>
           <a href="#" className="hover:text-slate-300 transition-colors">Security</a>
           <a href="#" className="hover:text-slate-300 transition-colors">System Status</a>
@@ -310,7 +315,7 @@ function AuthShell({ title, subtitle, mode = 'login', children }) {
 
 export function LoginPage() {
   const { login } = useAuth();
-  const { triggerPulse } = useTheme();
+  const { activeTheme, triggerPulse } = useTheme();
   const nav = useNavigate();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -344,7 +349,7 @@ export function LoginPage() {
             Username, email or phone
           </label>
           <div className="relative group">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 group-focus-within:text-indigo-400 transition-colors">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 group-focus-within:text-amber-400 transition-colors">
               <AtSign size={16} />
             </div>
             <input
@@ -352,9 +357,9 @@ export function LoginPage() {
               required
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="e.g. commander or commander@orbit.chat"
+              placeholder="commander@orbit.chat"
               autoComplete="username"
-              className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950/70 border border-white/10 text-[14px] text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all font-sans"
+              className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-950/70 border border-white/10 text-[14px] text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/80 focus:ring-2 focus:ring-amber-400/20 transition-all font-sans"
             />
           </div>
         </div>
@@ -401,19 +406,25 @@ export function LoginPage() {
               defaultChecked
               className="w-4 h-4 rounded border-white/15 bg-slate-950 text-indigo-500 focus:ring-indigo-500/30"
             />
-            <span className="text-[12px] sm:text-[13px] text-slate-400">
+            <span className="text-[12px] sm:text-[13px] text-slate-400 font-sans">
               Keep orbit synchronized
             </span>
           </label>
-          <span className="font-mono text-[11px] text-slate-500 flex items-center gap-1">
-            <ShieldCheck size={14} className="text-emerald-400" /> E2EE
+          <span className="font-mono text-[11px] text-slate-400 flex items-center gap-1.5">
+            <ShieldCheck size={14} className="text-emerald-400" />
+            <span className="text-emerald-400/90 font-medium">E2EE</span>
           </span>
         </div>
 
         <button
           type="submit"
           disabled={busy}
-          className="auth-launch-button relative w-full py-3.5 px-4 rounded-xl font-display font-bold text-[15px] tracking-[-0.01em] text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 hover:opacity-95 shadow-lg shadow-indigo-500/25 active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden group cursor-pointer"
+          style={{
+            background: activeTheme.id === 'solar'
+              ? 'linear-gradient(115deg, #f59e0b, #fb923c, #f43f5e)'
+              : 'linear-gradient(115deg, #f59e0b, #fb923c, #f43f5e)'
+          }}
+          className="auth-launch-button relative w-full py-3.5 px-4 rounded-xl font-sans font-bold text-[15px] tracking-[-0.01em] text-white hover:opacity-95 shadow-lg shadow-orange-500/20 active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden group cursor-pointer"
         >
           <span>{busy ? 'Docking into Orbit…' : 'Launch into Orbit'}</span>
           <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
@@ -435,7 +446,7 @@ export function LoginPage() {
 
 export function RegisterPage() {
   const { register } = useAuth();
-  const { triggerPulse } = useTheme();
+  const { activeTheme, triggerPulse } = useTheme();
   const nav = useNavigate();
   const [form, setForm] = useState({ username: '', displayName: '', email: '', phone: '', password: '' });
   const [busy, setBusy] = useState(false);
@@ -476,7 +487,7 @@ export function RegisterPage() {
             value={form.displayName}
             onChange={change}
             placeholder="Commander Vega"
-            className="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-[14px] text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-all font-sans"
+            className="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-[14px] text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/80 transition-all font-sans"
           />
         </div>
 
@@ -493,7 +504,7 @@ export function RegisterPage() {
             value={form.username}
             onChange={change}
             placeholder="vega_prime"
-            className="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-[14px] text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-all font-sans"
+            className="w-full px-4 py-2.5 rounded-xl bg-slate-950/70 border border-white/10 text-[14px] text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/80 transition-all font-sans"
           />
         </div>
 
@@ -508,7 +519,7 @@ export function RegisterPage() {
               value={form.email}
               onChange={change}
               placeholder="vega@orbit.chat"
-              className="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/10 text-[13px] text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-all font-sans"
+              className="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/10 text-[13px] text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/80 transition-all font-sans"
             />
           </div>
           <div className="space-y-1">
@@ -521,7 +532,7 @@ export function RegisterPage() {
               value={form.phone}
               onChange={change}
               placeholder="+1-555-ORBIT"
-              className="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/10 text-[13px] text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-all font-sans"
+              className="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-white/10 text-[13px] text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/80 transition-all font-sans"
             />
           </div>
         </div>
@@ -554,7 +565,10 @@ export function RegisterPage() {
         <button
           type="submit"
           disabled={busy}
-          className="relative w-full py-3.5 px-4 rounded-xl font-display font-bold text-[15px] tracking-[-0.01em] text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 hover:opacity-95 shadow-lg shadow-indigo-500/25 active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden group cursor-pointer mt-2"
+          style={{
+            background: 'linear-gradient(115deg, #f59e0b, #fb923c, #f43f5e)'
+          }}
+          className="relative w-full py-3.5 px-4 rounded-xl font-sans font-bold text-[15px] tracking-[-0.01em] text-white hover:opacity-95 shadow-lg shadow-orange-500/20 active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden group cursor-pointer mt-2"
         >
           <span>{busy ? 'Registering Node…' : 'Create Orbit Account'}</span>
           <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
@@ -605,19 +619,20 @@ export function ForgotPasswordPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="commander@orbit.chat"
-            className="w-full px-4 py-3 rounded-xl bg-slate-950/70 border border-white/10 text-[14px] text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-all font-sans"
+            className="w-full px-4 py-3 rounded-xl bg-slate-950/70 border border-white/10 text-[14px] text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition-all font-sans"
           />
         </div>
         <button
           type="submit"
           disabled={busy}
-          className="w-full py-3.5 px-4 rounded-xl font-display font-bold text-[14px] text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+          style={{ background: 'linear-gradient(115deg, #f59e0b, #fb923c, #f43f5e)' }}
+          className="w-full py-3.5 px-4 rounded-xl font-sans font-bold text-[14px] text-white hover:opacity-95 shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>{busy ? 'Transmitting…' : 'Request Reset Code'}</span>
           <ArrowRight size={16} />
         </button>
         <div className="flex justify-between items-center text-xs text-slate-400 pt-2">
-          <Link to="/reset-password" className="hover:text-indigo-300 flex items-center gap-1">
+          <Link to="/reset-password" className="hover:text-amber-300 flex items-center gap-1">
             <KeyRound size={14} /> I have a reset code
           </Link>
           <Link to="/login" className="hover:text-white">
@@ -695,7 +710,8 @@ export function ResetPasswordPage() {
         <button
           type="submit"
           disabled={busy}
-          className="w-full py-3.5 px-4 rounded-xl font-display font-bold text-[14px] text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
+          style={{ background: 'linear-gradient(115deg, #f59e0b, #fb923c, #f43f5e)' }}
+          className="w-full py-3.5 px-4 rounded-xl font-sans font-bold text-[14px] text-white hover:opacity-95 shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
         >
           <span>{busy ? 'Updating…' : 'Reset Password'}</span>
           <ArrowRight size={16} />
@@ -761,7 +777,8 @@ export function VerifyEmailPage() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full py-3 px-4 rounded-xl font-display font-bold text-sm text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:opacity-95 transition-all cursor-pointer"
+            style={{ background: 'linear-gradient(115deg, #f59e0b, #fb923c, #f43f5e)' }}
+            className="w-full py-3 px-4 rounded-xl font-sans font-bold text-sm text-white hover:opacity-95 transition-all cursor-pointer"
           >
             {busy ? 'Verifying…' : 'Verify Email'}
           </button>

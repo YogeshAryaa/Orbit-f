@@ -524,6 +524,7 @@ html[data-theme="light"]{--ox-star:#7c3aed45;--ox-star-dim:#7c3aed30;--ox-blue:#
 .font-display { font-family: 'Syne', sans-serif !important; }
 .font-sans { font-family: 'Plus Jakarta Sans', sans-serif !important; }
 .font-mono { font-family: 'JetBrains Mono', monospace !important; }
+.font-serif, .font-editorial { font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif !important; }
 
 /* 3D and Orbital Keyframes */
 @keyframes gyroWobble {

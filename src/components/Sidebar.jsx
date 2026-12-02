@@ -50,13 +50,33 @@ export default function Sidebar({
   return (
     <aside className="sidebar">
       {/* Brand Header */}
-      <div className="brand-row">
-        <div className="brand-mark">
-          <MessageCircle size={20} />
-        </div>
-        <div>
-          <b>orbit</b>
-          <small>spatial messaging</small>
+      <div className="brand-row flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="relative w-9 h-9 flex items-center justify-center rounded-xl bg-gradient-to-tr from-amber-500/15 via-slate-900/90 to-orange-500/15 border border-amber-400/25 shadow-sm">
+            <svg
+              className="w-5 h-5 text-amber-300/90"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <circle cx="12" cy="12" r="2.2" className="fill-amber-300 stroke-none" />
+              <circle cx="12" cy="12" r="8.5" strokeDasharray="1.5 2.5" className="opacity-40" />
+              <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-35 12 12)" />
+              <ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(35 12 12)" className="opacity-75" />
+            </svg>
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-serif italic font-medium text-[22px] tracking-tight text-white leading-none">
+                Orbit
+              </span>
+              <span className="font-mono text-[9px] tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300">
+                V2.4
+              </span>
+            </div>
+            <small className="font-mono text-[9px] text-slate-400 block mt-0.5">spatial mesh active</small>
+          </div>
         </div>
         <button
           className="icon-btn push-right"
@@ -66,7 +86,7 @@ export default function Sidebar({
             onRefresh?.();
           }}
         >
-          <RefreshCw size={16} />
+          <RefreshCw size={15} />
         </button>
       </div>
 
